@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="个人博客 - 记录生活、成长与思考">
+  <meta name="author" content="小小怪将军">
+  <meta name="theme-color" content="#0f172a">
+
+  <title>小小怪将军的个人博客 - 记录生活与成长</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)] min-h-screen">
+
+  <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="打开菜单">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <aside id="sidebar">
+    <div class="sidebar-inner">
+
+      <div class="sidebar-avatar-wrapper">
+        <img
+          src="images/avatar.jpg"
+          alt="小小怪将军的头像"
+          class="sidebar-avatar"
+          loading="eager"
+        />
+        <h1 class="sidebar-name">小小怪将军</h1>
+        <p class="sidebar-bio">
+          我是清都山水郎，天教分付与疏狂
+        </p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#home" data-section="home" class="active">
+          <i class="fas fa-home"></i> 首页
+        </a>
+        <a href="#features" data-section="features">
+          <i class="fas fa-star"></i> 特色
+        </a>
+        <a href="#blog" data-section="blog">
+          <i class="fas fa-pen"></i> 博客文章
+        </a>
+        <a href="#gallery" data-section="gallery">
+          <i class="fas fa-images"></i> 我的照片
+        </a>
+        <a href="#timeline" data-section="timeline">
+          <i class="fas fa-history"></i> 成长日记
+        </a>
+        <a href="#faq" data-section="faq">
+          <i class="fas fa-question-circle"></i> FAQ
+        </a>
+        <a href="#about" data-section="about">
+          <i class="fas fa-user"></i> 关于我
+        </a>
+      </nav>
+
+      <div class="sidebar-social">
+        <a href="https://github.com" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="#" title="微信" aria-label="微信">
+          <i class="fab fa-weixin"></i>
+        </a>
+        <a href="mailto:zhangsan@example.com" title="Email" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+        <a href="#" title="QQ" aria-label="QQ">
+          <i class="fab fa-qq"></i>
+        </a>
+      </div>
+
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="切换深色/浅色模式">
+        <i class="fas fa-moon"></i>
+        <span>深色模式</span>
+      </button>
+
+      <p class="sidebar-footer">&copy; 2026 小小怪将军</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+
+    <section id="home" class="content-section" style="min-height:100vh;">
+      <div style="max-width:800px;margin:0 auto;text-align:center;padding:0 1.5rem;">
+        <p class="section-label fade-in">Personal Blog</p>
+        <h2 class="fade-in" style="font-size:clamp(3rem,8vw,5.5rem);font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-bottom:1.5rem;transition-delay:0.1s;">
+          写点东西<span class="gradient-text">,</span><br>备忘而已<span class="gradient-text">.</span>
+        </h2>
+        <p class="section-subtitle fade-in" style="margin:0 auto 3rem;max-width:500px;transition-delay:0.2s;">
+          一些碎碎念，一些笔记，一些拍得不太好的照片。
+        </p>
+        <div class="fade-in" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;transition-delay:0.3s;">
+          <a href="#blog" class="apple-btn apple-btn-primary">
+            阅读文章 <i class="fas fa-arrow-down" style="font-size:0.75rem;"></i>
+          </a>
+          <a href="#about" class="apple-btn apple-btn-outline">
+            了解更多
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="content-section">
+      <div style="max-width:1000px;margin:0 auto;width:100%;">
+        <p class="section-label">Features</p>
+        <h2 class="section-title">这个博客能做什么<span style="color:var(--accent)">.</span></h2>
+        <p class="section-subtitle">不只是文字，还有更多交互体验。</p>
+        <div class="features-grid">
+          <div class="feature-card fade-in">
+            <div class="feature-icon"><i class="fas fa-code"></i></div>
+            <h3>代码高亮</h3>
+            <p>支持多种编程语言的语法着色，一键复制代码块，技术文章更专业。</p>
+          </div>
+          <div class="feature-card fade-in" style="transition-delay:0.1s;">
+            <div class="feature-icon"><i class="fas fa-moon"></i></div>
+            <h3>深色模式</h3>
+            <p>深浅主题自由切换，自动跟随系统偏好，保护眼睛的同时保持美观。</p>
+          </div>
+          <div class="feature-card fade-in" style="transition-delay:0.2s;">
+            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h3>全端适配</h3>
+            <p>桌面、平板、手机三端完美呈现，侧边栏自动折叠，处处好体验。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="content-section">
+      <div style="max-width:800px;margin:0 auto;width:100%;">
+        <p class="section-label">Articles</p>
+        <h2 class="section-title">博客文章<span style="color:var(--accent)">.</span></h2>
+        <p class="section-subtitle">一些关于技术、读书和日常的碎碎念。</p>
+
+        <article class="blog-card fade-in">
+          <div class="blog-meta">
+            <span class="blog-date"><i class="far fa-calendar-alt"></i> 2026-05-06</span>
+            <span class="blog-category">CSS</span>
+          </div>
+          <h3 class="blog-title">
+            <a href="#">CSS 盒模型是啥？写给完全不懂的人</a>
+          </h3>
+          <p class="blog-excerpt">
+            CSS 里最基础也最容易搞混的概念就是盒模型。简单来说，每个元素在页面上都是一个矩形盒子，
+            由四个部分组成：内容、内边距、边框、外边距...
+          </p>
+
+          <div class="code-block-wrapper">
+            <div class="code-header">
+              <span class="lang-tag">css</span>
+              <button class="copy-btn" aria-label="复制代码">
+                <i class="far fa-copy"></i> 复制
+              </button>
+            </div>
+            <pre><code class="language-css">/* 一个简单的盒子 */
+.box {
+  width: 200px;           /* 内容宽度 */
+  padding: 20px;          /* 内边距：内容到边框的距离 */
+  border: 2px solid #333; /* 边框 */
+  margin: 10px;           /* 外边距：盒子到其他元素的距离 */
+}
+
+/* box-sizing 决定了 width 是否包含 padding 和 border */
+.box-border {
+  box-sizing: border-box; /* width = 内容 + padding + border */
+}</code></pre>
+          </div>
+
+          <a href="#" class="read-more" style="margin-top:1rem;">
+            阅读全文 <i class="fas fa-arrow-right"></i>
+          </a>
+        </article>
+
+        
+        <article class="blog-card fade-in" style="transition-delay:0.1s;">
+          <div class="blog-meta">
+            <span class="blog-date"><i class="far fa-calendar-alt"></i> 2026-05-01</span>
+            <span class="blog-category">随笔</span>
+          </div>
+          <h3 class="blog-title">
+            <a href="#">五一没出门，在家躺了三天</a>
+          </h3>
+          <p class="blog-excerpt">
+            哪哪都是人，干脆不出门。在家把之前没看完的剧补了，做了一顿很失败的糖醋排骨，
+            还整理了书桌。这种无所事事的假期，偶尔来一次也挺好的。
+          </p>
+          <a href="#" class="read-more">
+            阅读全文 <i class="fas fa-arrow-right"></i>
+          </a>
+        </article>
+
+        
+        <article class="blog-card fade-in" style="transition-delay:0.2s;">
+          <div class="blog-meta">
+            <span class="blog-date"><i class="far fa-calendar-alt"></i> 2026-04-15</span>
+            <span class="blog-category">读书</span>
+          </div>
+          <h3 class="blog-title">
+            <a href="#">最近在读的一本书：《原子习惯》</a>
+          </h3>
+          <p class="blog-excerpt">
+            朋友推荐的，一开始觉得又是鸡汤，翻了几章发现还挺实用。最大的收获其实就一句话：
+            别老盯着目标，多想想怎么改变每天那一点点。写了几条笔记，分享一下。
+          </p>
+          <a href="#" class="read-more">
+            阅读全文 <i class="fas fa-arrow-right"></i>
+          </a>
+        </article>
+
+        
+        <article class="blog-card fade-in" style="transition-delay:0.3s;">
+          <div class="blog-meta">
+            <span class="blog-date"><i class="far fa-calendar-alt"></i> 2026-04-08</span>
+            <span class="blog-category">日常</span>
+          </div>
+          <h3 class="blog-title">
+            <a href="#">随便走走，顺便拍了几张</a>
+          </h3>
+          <p class="blog-excerpt">
+            周六天气不错，拿着相机出去溜达了一圈。也不知道拍什么，就顺着河边走，
+            碰到什么拍什么。回来翻了翻，有几张竟然还不错。
+          </p>
+          <a href="#" class="read-more">
+            阅读全文 <i class="fas fa-arrow-right"></i>
+          </a>
+        </article>
+
+        
+        <div class="text-center mt-8 fade-in">
+          <button
+            class="px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:-translate-y-0.5"
+            style="border:1px solid var(--border-color);color:var(--text-secondary);background:var(--card-bg);"
+          >
+            <i class="fas fa-ellipsis-h"></i> 更多文章
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="stats-section fade-in">
+      <p class="section-label">Numbers</p>
+      <h2 class="section-title" style="text-align:center;">数据一览<span style="color:var(--accent)">.</span></h2>
+      <div class="stats-grid" style="margin-top:2rem;">
+        <div class="stat-item">
+          <div class="stat-number" data-count="42">0</div>
+          <div class="stat-label">篇 文章</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="3">0</div>
+          <div class="stat-label">个 项目</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="128">0</div>
+          <div class="stat-label">杯 咖啡</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="24">0</div>
+          <div class="stat-label">月 成长</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="content-section">
+      <div style="max-width:1000px;margin:0 auto;width:100%;">
+        <p class="section-label">Gallery</p>
+        <h2 class="section-title">我的照片<span style="color:var(--accent)">.</span></h2>
+        <p class="section-subtitle">比较喜欢的照片，点击可以放大看。</p>
+
+        <div id="gallery-grid" class="gallery-grid">
+        </div>
+
+      </div>
+    </section>
+
+    <section id="timeline" class="content-section">
+      <div style="max-width:700px;margin:0 auto;width:100%;">
+        <p class="section-label">Journey</p>
+        <h2 class="section-title">成长日记<span style="color:var(--accent)">.</span></h2>
+        <p class="section-subtitle">一路走来，一路记录。</p>
+        <div class="timeline fade-in">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026.05</div>
+            <div class="timeline-title">博客网站上线</div>
+            <div class="timeline-text">从零开始搭建了这个静态博客，学习了 HTML、CSS、JavaScript 和 Python 打包部署。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026.03</div>
+            <div class="timeline-title">开始系统学习前端</div>
+            <div class="timeline-text">掌握了 Tailwind CSS、响应式设计、DOM 操作和 IntersectionObserver 等现代 API。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2026.01</div>
+            <div class="timeline-title">接触 Python 编程</div>
+            <div class="timeline-text">学习了 Python 基础语法、文件 I/O、HTTP 服务器搭建，为后续的全栈开发打下基础。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2025.09</div>
+            <div class="timeline-title">对编程产生兴趣</div>
+            <div class="timeline-text">第一次接触编程，被代码创造世界的魅力所吸引，决定深入探索这个领域。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="content-section">
+      <div style="max-width:700px;margin:0 auto;width:100%;">
+        <p class="section-label">FAQ</p>
+        <h2 class="section-title">你可能想问<span style="color:var(--accent)">.</span></h2>
+        <div class="faq-list fade-in">
+          <div class="faq-item">
+            <button class="faq-question">
+              平时周末都喜欢干嘛？
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>没什么特别的计划。有时候出去拍拍照，有时候窝在家看书或者补剧。偶尔下厨做点吃的——虽然失败率大概一半一半，但过程挺解压的。</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              学钢琴难吗？
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>难，反正对我来说挺难的。现在已经能磕磕绊绊弹几首简单的曲子了，虽然邻居可能不这么认为。关键是坚持下去，每天摸一摸琴键，哪怕只练十五分钟。</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              为什么叫小小怪将军？
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>小时候看动画片起的网名，用习惯了就没换。没什么特别的含义，就是觉得听起来有点可爱又有点厉害——虽然本人和"将军"两个字好像没什么关系。</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              最近有推荐的书或者电影吗？
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">
+              <p>最近刚读完《原子习惯》，挺实用的，不是那种纯打鸡血的鸡汤书。电影的话，新海诚的《你的名字。》刷了好几遍了，每次看还是会有点感动——顺便说一句，这个网站的背景用的就是它的壁纸。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="content-section">
+      <div style="max-width:900px;margin:0 auto;width:100%;">
+        <p class="section-label">About</p>
+        <h2 class="section-title">关于我<span style="color:var(--accent)">.</span></h2>
+
+        <div class="about-wrapper fade-in" style="margin-top:2rem;">
+
+          <img
+            src="images/avatar.jpg"
+            alt="小小怪将军的照片"
+            class="about-avatar-large"
+          />
+
+          <div class="about-text">
+            <p>
+              我是<strong>小小怪将军</strong>，写代码的。
+            </p>
+            <p>
+              这个博客主要放一些我自己的笔记和杂七杂八的想法。不追求写得有多好，
+              就是想找个地方把东西记下来。要是碰巧对你有用，那就更好了。
+            </p>
+            <p>
+              业余爱好比较杂：偶尔下厨做点吃的，电影看得也不少。最近在学钢琴，弹得稀烂，但挺开心的。
+            </p>
+
+            <div class="skill-tags">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">摄影</span>
+              <span class="skill-tag">读书</span>
+
+              <span class="skill-tag">咖啡</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 小小怪将军 &nbsp;|&nbsp;
+        <a href="https://pages.github.com" target="_blank" rel="noopener"
+           style="color:var(--text-muted);text-decoration:none;">Hosted on GitHub Pages</a>
+      </p>
+    </footer>
+
+  </main>
+
+  <button id="back-to-top" class="back-to-top" aria-label="回到顶部">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/theme.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
